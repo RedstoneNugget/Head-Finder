@@ -52,6 +52,28 @@ jar {
     }
 }
 
+// Fertige Jar ohne Build-Metadaten: kein MANIFEST, feste Zeitstempel, sortierte Einträge
+remapJar {
+    doLast {
+        def jarFile = archiveFile.get().asFile
+        def tmp = new File(jarFile.path + '.tmp')
+        def skip = ['META-INF/MANIFEST.MF', 'META-INF/']
+        new java.util.zip.ZipFile(jarFile).withCloseable { zin ->
+            new java.util.zip.ZipOutputStream(new FileOutputStream(tmp)).withCloseable { zout ->
+                zin.entries().toList().findAll { !(it.name in skip) }.sort { it.name }.each { e ->
+                    def out = new java.util.zip.ZipEntry(e.name)
+                    out.timeLocal = java.time.LocalDateTime.of(1980, 2, 1, 0, 0) // keine echte Bauzeit, ohne Zeitzonen-Feld
+                    zout.putNextEntry(out)
+                    if (!e.directory) zin.getInputStream(e).withCloseable { zout << it }
+                    zout.closeEntry()
+                }
+            }
+        }
+        jarFile.delete()
+        tmp.renameTo(jarFile)
+    }
+}
+
 // Automatischer In-Game-Test (startet den echten Client): gradlew runClientGameTest
 fabricApi {
     configureTests {

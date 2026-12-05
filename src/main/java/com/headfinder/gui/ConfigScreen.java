@@ -96,6 +96,8 @@ public class ConfigScreen extends ScrollScreen {
         toggle("Verschwunden = gefunden", () -> c.foundOnDisappear, v -> c.foundOnDisappear = v,
                 "Ist ein bekannter Kopf-Block im geladenen Chunk weg, gilt er als eingesammelt");
         toggle("Items & Rahmen erkennen", () -> c.detectItems, v -> c.detectItems = v, "Köpfe als Item am Boden und in Item-Frames");
+        toggle("Profil per Gedrückthalten", () -> c.learnProfileOnHold, v -> c.learnProfileOnHold = v,
+                "Rechtsklick 1 Sekunde auf einem Kopf gedrückt halten: aus seinem Namen und seiner Textur wird ein neues Suchprofil");
         toggle("UUID vergleichen", () -> c.matchUuid, v -> c.matchUuid = v,
                 "Zusätzlich die UUIDs der Suchprofile vergleichen (meist unnötig – jeder Kopf hat eine andere UUID)");
         slider("Scan-Intervall", 5, 100, 1, () -> c.rescanIntervalTicks, v -> c.rescanIntervalTicks = (int) Math.round(v),

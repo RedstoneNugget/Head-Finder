@@ -28,7 +28,7 @@ Koordinaten in einer Liste, markiert sie und führt dich per Pfeil hin. Gefunden
 
 1. [Fabric Loader](https://fabricmc.net/use/) (≥ 0.19) für Minecraft 1.21.11 installieren.
 2. [Fabric API](https://modrinth.com/mod/fabric-api) in den `mods`-Ordner legen.
-3. `head-finder-1.0.2.jar` in den `mods`-Ordner legen.
+3. `head-finder-1.0.3.jar` in den `mods`-Ordner legen.
 4. Optional: [Mod Menu](https://modrinth.com/mod/modmenu), dann sind die Einstellungen auch über die Mod-Liste erreichbar.
 
 ## Bedienung
@@ -37,6 +37,7 @@ Koordinaten in einer Liste, markiert sie und führt dich per Pfeil hin. Gefunden
 |---|---|
 | **K** | Liste aller entdeckten Köpfe: Koordinaten, Entfernung, gefunden ja/nein. Klick auf einen Eintrag = Ziel setzen, „Kopieren“ = Koordinaten in die Zwischenablage |
 | **Rechtsklick** auf einen Kopf | Als gefunden markieren, danach wird er nicht mehr angezeigt |
+| **Rechtsklick 1 Sekunde gedrückt halten** auf einen Kopf | Aus Name und Textur dieses Kopfes wird ein neues Suchprofil (Schalter „Profil per Gedrückthalten“ im Menü muss an sein) |
 | *(frei belegbar)* | Markierungen an/aus, Einstellungen öffnen |
 
 Oben am Bildschirm: **„Köpfe: X gefunden / Y entdeckt“**, darunter ein Pfeil mit Entfernung (und ▲/▼ für die

@@ -10,6 +10,7 @@ import com.headfinder.hud.HeadHud;
 import com.headfinder.render.HeadRenderer;
 import com.headfinder.scan.HeadScanner;
 import com.headfinder.scan.InteractionTracker;
+import com.headfinder.scan.ProfileLearner;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientChunkEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -48,6 +49,7 @@ public class HeadFinderClient implements ClientModInitializer {
     private static final ProfileMatcher MATCHER = new ProfileMatcher();
     private static final HeadStore STORE = new HeadStore();
     private static final HeadScanner SCANNER = new HeadScanner(MATCHER, STORE);
+    private static final ProfileLearner LEARNER = new ProfileLearner(MATCHER);
 
     public static KeyBinding listKey;
     public static KeyBinding toggleEspKey;
@@ -184,6 +186,7 @@ public class HeadFinderClient implements ClientModInitializer {
         }
 
         SCANNER.tick(mc);
+        LEARNER.tick(mc);
         STORE.tick();
         if (configSaveAt >= 0 && System.currentTimeMillis() >= configSaveAt) saveConfigNow();
     }

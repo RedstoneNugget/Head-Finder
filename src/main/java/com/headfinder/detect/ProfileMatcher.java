@@ -96,6 +96,16 @@ public final class ProfileMatcher {
         return null;
     }
 
+    /** Name und Textur-Hash eines Kopf-Profils (beide evtl. leer) – zum Anlernen neuer Suchprofile. */
+    public Match read(ProfileComponent component) {
+        if (component == null) return new Match("", "");
+        GameProfile gp = component.getGameProfile();
+        String name = component.getName().orElse(gp != null ? gp.name() : "");
+        if (name == null) name = "";
+        String hash = gp != null ? textureHashOf(gp.properties()) : "";
+        return new Match(name, hash);
+    }
+
     /** Hash der Skin-Textur aus der "textures"-Property, "" wenn keine vorhanden. */
     public String textureHashOf(PropertyMap properties) {
         if (properties == null || properties.isEmpty()) return "";

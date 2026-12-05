@@ -102,6 +102,8 @@ public final class ModConfig {
     public boolean foundOnDisappear = true;
     /** Meldung in der Actionbar, wenn ein neuer Kopf entdeckt wird. */
     public boolean notifyNewHeads = true;
+    /** Rechtsklick ~1 s gedrückt halten auf einen Kopf → daraus wird ein neues Suchprofil (Name + Textur). */
+    public boolean learnProfileOnHold = true;
     /** Alle wie viele Ticks die geladenen Chunks erneut geprüft werden (20 Ticks = 1 s). */
     public int rescanIntervalTicks = 20;
 
